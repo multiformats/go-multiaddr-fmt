@@ -158,7 +158,7 @@ type Base int
 
 func (p Base) Matches(a ma.Multiaddr) bool {
 	pcs := a.Protocols()
-	return pcs[0].Code == int(p) && len(pcs) == 1
+	return len(pcs) == 1 && pcs[0].Code == int(p)
 }
 
 func (p Base) partialMatch(pcs []ma.Protocol) (bool, []ma.Protocol) {
