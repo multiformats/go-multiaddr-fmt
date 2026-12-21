@@ -143,3 +143,13 @@ func assertMismatches(t *testing.T, p Pattern, args ...[]string) {
 		}
 	}
 }
+
+func TestBaseMatchesEmptyMultiaddr(t *testing.T) {
+	empty := ma.Join()
+	if DNS4.Matches(empty) {
+		t.Fatal("expected empty multiaddr not to match DNS4")
+	}
+	if Base(ma.P_IP4).Matches(empty) {
+		t.Fatal("expected empty multiaddr not to match Base(P_IP4)")
+	}
+}
